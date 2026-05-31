@@ -18,3 +18,11 @@ usable artifacts.
 - Recreated plugin: [`plugins/outbound-sales-process/`](plugins/outbound-sales-process/) —
   a parallel sub-agent outbound sales pipeline (qualify → enrich → personalize) with
   skills, agent files, chaining commands, and an Apify connector guide.
+
+### Turn Claude Code into a Master Designer & Strategist (Mobin MCP)
+- Transcript & summary: [`transcripts/claude-code-mobin-designer.md`](transcripts/claude-code-mobin-designer.md)
+- Extracted prompts: [`PROMPTS.md`](PROMPTS.md)
+- Recreated plugin: [`plugins/mobin-design-partner/`](plugins/mobin-design-partner/) —
+  connect the Mobin UI library + Figma via MCP to make Claude a design partner: build mood
+  boards, analyze what works, generate concepts, and critique designs. Skills, chaining
+  commands, and Mobin/Figma connector guides.

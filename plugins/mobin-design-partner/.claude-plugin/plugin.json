@@ -1,0 +1,18 @@
+{
+  "name": "mobin-design-partner",
+  "version": "1.0.0",
+  "description": "Turn Claude Code into a design research partner, strategist, and critic using the Mobin UI library (600k+ screens) and Figma, both via MCP. Recreated from a video on connecting Mobin to Claude Code.",
+  "author": {
+    "name": "Recreated from a Claude Code + Mobin MCP tutorial video"
+  },
+  "keywords": [
+    "design",
+    "ui",
+    "ux",
+    "mobin",
+    "figma",
+    "mcp",
+    "moodboard",
+    "critique"
+  ]
+}

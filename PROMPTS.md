@@ -81,3 +81,61 @@ instructions next time.
 
 Then: Plugins → `+` → **Upload plugin**, drag in the zip. Plugins can also be published to
 GitHub for a versionable, shareable link.
+
+---
+---
+
+# Prompts from "Turn Claude Code into a Master Designer & Strategist (Mobin MCP)"
+
+Transcribed as spoken/typed. Baked into the reusable plugin under
+[`plugins/mobin-design-partner/`](plugins/mobin-design-partner/).
+
+---
+
+## 1. Verify the connector
+
+> connect the Mobin MCP and tell me all the things I can use it for
+
+---
+
+## 2. Build a mood board from Mobin → Figma
+
+> I'm working on a fitness app. Generate me a Figma file with 10 different examples of
+> different apps from Mobin and their initial signup screen. Make me a mood board.
+
+→ **moodboard-builder** skill. (Figma MCP connected → output goes straight into Figma;
+otherwise references come back inline.)
+
+---
+
+## 3. Analyze what works (think like a designer)
+
+> Can you tell me what seems to work best between all of these and why?
+
+> Are there any other non-fitness apps on Mobin that could be additional source of
+> inspiration for this screen? ... let's grab some of the welcome screen for non-fitness
+> apps too.
+
+> Add this into Figma with your feedback of what works and what doesn't. Add your analysis
+> and organize accordingly.
+
+→ **design-analysis** skill.
+
+---
+
+## 4. Generate an original concept
+
+> Generate me our own concept for our own one now, using these examples and other common
+> practices from Mobin. Also use our analysis of what works best. Use iPhone 16 frame.
+
+→ **concept-generator** skill.
+
+---
+
+## 5. Critique your own design ("roast me")
+
+> Give me detailed feedback on my course landing page. Use comparisons from Mobin's library
+> of landing pages. Find me better examples for sections and overall critique my design in
+> line with the premium designs that are on Mobin.
+
+→ **design-critique** skill / **/design-critique** command.
