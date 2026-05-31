@@ -1,0 +1,17 @@
+{
+  "name": "outbound-sales-process",
+  "version": "1.0.0",
+  "description": "Parallel sub-agent outbound sales pipeline for Claude Cowork: qualify, enrich, and personalize leads at scale. Recreated from the video 'Build Agent Teams within Claude Cowork in 17 min'.",
+  "author": {
+    "name": "Recreated from https://youtu.be/A6RbawFHC80"
+  },
+  "keywords": [
+    "sales",
+    "leads",
+    "sub-agents",
+    "parallel",
+    "enrichment",
+    "outbound",
+    "cowork"
+  ]
+}
