@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jannat Barbers — Five Design Directions</title>
+  <meta name="description" content="Five fundamentally different, launch-ready website design directions for Jannat Barbers." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23c9a24b' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#0b0b0d; --panel:#141418; --panel2:#1b1b21; --ink:#f4efe7;
+      --muted:#a7a29a; --line:rgba(244,239,231,.12); --gold:#c9a24b; --gold2:#efd9a1;
+      --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;
+      -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:var(--gold);color:#000}
+    .wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+    /* ambient */
+    .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(60vw 60vw at 78% -10%,rgba(201,162,75,.18),transparent 60%),
+        radial-gradient(50vw 50vw at 10% 110%,rgba(201,162,75,.10),transparent 60%);
+      opacity:.9}
+    .grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    main{position:relative;z-index:2}
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);letter-spacing:.02em}
+    .brand .mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:9px;display:grid;place-items:center;
+      color:var(--gold);font-size:22px}
+    .brand b{font-weight:600;font-size:19px}
+    .brand small{display:block;font-family:var(--sans);letter-spacing:.28em;text-transform:uppercase;
+      font-size:9px;color:var(--muted)}
+    .top-link{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+      border:1px solid var(--line);padding:10px 16px;border-radius:100px;transition:.3s}
+    .top-link:hover{color:var(--ink);border-color:var(--gold)}
+    /* hero */
+    .hero{padding:clamp(48px,10vh,110px) 0 40px;max-width:960px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.34em;
+      text-transform:uppercase;color:var(--gold);margin-bottom:26px}
+    .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+    h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,7vw,84px);line-height:1.02;
+      letter-spacing:-.01em;margin-bottom:26px}
+    h1 em{font-style:italic;color:var(--gold2)}
+    .lede{font-size:clamp(16px,2.1vw,20px);color:var(--muted);max-width:640px}
+    .lede b{color:var(--ink);font-weight:500}
+    .note{margin-top:26px;font-size:13px;color:var(--muted);max-width:640px;
+      border-left:2px solid var(--line);padding-left:16px}
+    .note a{color:var(--gold2);border-bottom:1px solid transparent}
+    .note a:hover{border-color:var(--gold2)}
+    /* grid */
+    .sec-label{display:flex;align-items:center;gap:16px;margin:56px 0 26px;
+      font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+    .sec-label::after{content:"";flex:1;height:1px;background:var(--line)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;padding-bottom:20px}
+    .card{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+      background:var(--panel);transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s;
+      display:flex;flex-direction:column;min-height:340px;opacity:0;transform:translateY(26px)}
+    .card.in{opacity:1;transform:none}
+    .card:hover{transform:translateY(-6px);border-color:var(--gold)}
+    .swatch{height:150px;position:relative;overflow:hidden;display:grid;place-items:center}
+    .swatch .num{position:absolute;top:14px;left:16px;font-size:12px;letter-spacing:.2em;
+      font-family:var(--serif);z-index:3;mix-blend-mode:difference;color:#fff}
+    .swatch .style{position:absolute;bottom:12px;right:14px;font-size:10px;letter-spacing:.24em;
+      text-transform:uppercase;z-index:3;padding:5px 9px;border-radius:100px;background:rgba(0,0,0,.35);
+      backdrop-filter:blur(4px);color:#fff}
+    .cbody{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .cbody h3{font-family:var(--serif);font-size:23px;font-weight:500}
+    .cbody p{font-size:13.5px;color:var(--muted);flex:1}
+    .cta{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;
+      text-transform:uppercase;color:var(--ink);margin-top:6px}
+    .cta .arrow{transition:transform .35s}
+    .card:hover .cta .arrow{transform:translateX(6px)}
+    .card:hover .cta{color:var(--gold2)}
+    /* distinct swatch styles */
+    .s1{background:radial-gradient(120% 120% at 70% 0,#1a1712,#0b0b0d);}
+    .s1 .w{font-family:var(--serif);font-size:34px;letter-spacing:.06em;
+      background:linear-gradient(120deg,#c9a24b,#efd9a1);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .s2{background:#efe7d6}
+    .s2 .w{font-family:Georgia,serif;color:#7a2e2b;font-size:30px;font-weight:700;letter-spacing:.02em}
+    .s2 .pole{position:absolute;left:0;top:0;bottom:0;width:16px;
+      background:repeating-linear-gradient(45deg,#7a2e2b 0 10px,#f3ede0 10px 20px,#1f2a44 20px 30px,#f3ede0 30px 40px)}
+    .s3{background:#f5f4ef}
+    .s3 .w{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:800;font-size:34px;color:#111;
+      text-transform:uppercase;letter-spacing:-.02em;border:3px solid #111;padding:6px 14px;
+      box-shadow:6px 6px 0 #c8f000;background:#fff}
+    .s4{background:#f6f4f0}
+    .s4 .w{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:32px;color:#1a1a18;letter-spacing:.02em}
+    .s4 .rule{position:absolute;left:22px;right:22px;bottom:26px;height:1px;background:#1a1a1820}
+    .s5{background:linear-gradient(130deg,#0a0713,#241041 55%,#0d2440)}
+    .s5 .w{font-family:system-ui,sans-serif;font-weight:600;font-size:32px;
+      background:linear-gradient(120deg,#c9b8ff,#7ff0e0,#ff9ecb);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .s5 .orb{position:absolute;width:120px;height:120px;border-radius:50%;filter:blur(24px);
+      background:radial-gradient(circle,#7ff0e0,transparent 70%);top:-30px;right:-20px;opacity:.6}
+    /* guide + footer */
+    .duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+    .flat{border:1px solid var(--line);border-radius:16px;padding:28px;background:var(--panel);
+      display:flex;flex-direction:column;gap:12px;transition:.4s;opacity:0;transform:translateY(26px)}
+    .flat.in{opacity:1;transform:none}
+    .flat:hover{border-color:var(--gold);transform:translateY(-4px)}
+    .flat h3{font-family:var(--serif);font-size:22px;font-weight:500}
+    .flat p{font-size:13.5px;color:var(--muted)}
+    footer{border-top:1px solid var(--line);margin-top:70px;padding:34px 0 60px;
+      display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;
+      font-size:12px;color:var(--muted)}
+    footer a:hover{color:var(--gold2)}
+    @media(max-width:640px){.duo{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto!important}
+      .card,.flat{opacity:1!important;transform:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="wrap">
+    <header>
+      <a class="brand" href="./" aria-label="Jannat Barbers home">
+        <span class="mark" aria-hidden="true">J</span>
+        <span><b>Jannat Barbers</b><small>Design Directions</small></span>
+      </a>
+      <a class="top-link" href="./guide/">Read the guide →</a>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Concept showcase · 5 directions</span>
+      <h1>Five worlds for one <em>barbershop.</em></h1>
+      <p class="lede"><b>Jannat Barbers</b> — <em>Jannat</em> means <i>paradise</i>. Five complete, launch-ready website concepts interpret that essence through five distinct creative lenses. Each is a fully responsive, self-contained build you can open below.</p>
+      <p class="note">Built from verified facts only (name, industry, and the real Instagram <a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener">@jannatbarbers</a>). Address, phone, hours, prices and reviews are shown as clearly-labelled placeholders — nothing about the business is invented. Details in the <a href="./guide/">guide</a>.</p>
+    </section>
+
+    <div class="sec-label">The directions</div>
+    <section class="grid" id="grid">
+      <a class="card" href="./site-01/">
+        <div class="swatch s1"><span class="num">01</span><span class="w">JANNAT</span><span class="style">Luxe Noir</span></div>
+        <div class="cbody"><h3>Paradise — Luxe Noir</h3>
+          <p>Dark, cinematic and exclusive. Gold-on-black, refined serif, film-grain and slow, expensive motion — a members'-lounge grooming house.</p>
+          <span class="cta">View site <span class="arrow">→</span></span></div>
+      </a>
+      <a class="card" href="./site-02/">
+        <div class="swatch s2"><span class="pole" aria-hidden="true"></span><span class="num">02</span><span class="w">JANNAT</span><span class="style">Heritage</span></div>
+        <div class="cbody"><h3>Heritage — Traditional Barber</h3>
+          <p>Warm, timeless craft. Cream paper, oxblood & navy, engraved line-art and a rotating barber-pole — a beloved classic barbershop.</p>
+          <span class="cta">View site <span class="arrow">→</span></span></div>
+      </a>
+      <a class="card" href="./site-03/">
+        <div class="swatch s3"><span class="num">03</span><span class="w">FRESH</span><span class="style">Neo-Brutalist</span></div>
+        <div class="cbody"><h3>Street Fresh — Neo-Brutalist</h3>
+          <p>Bold and kinetic. Electric accent, oversized type, hard shadows, marquee and springy interactions — a shop the young crowd screenshots.</p>
+          <span class="cta">View site <span class="arrow">→</span></span></div>
+      </a>
+      <a class="card" href="./site-04/">
+        <div class="swatch s4"><span class="num">04</span><span class="w">Jannat</span><span class="rule" aria-hidden="true"></span><span class="style">Minimal</span></div>
+        <div class="cbody"><h3>Considered — Minimal Editorial</h3>
+          <p>Calm and design-forward. Bone whites, warm neutrals, hairline rules and light-weight type — restraint as luxury, Scandinavian editorial.</p>
+          <span class="cta">View site <span class="arrow">→</span></span></div>
+      </a>
+      <a class="card" href="./site-05/">
+        <div class="swatch s5"><span class="orb" aria-hidden="true"></span><span class="num">05</span><span class="w">JANNAT</span><span class="style">Immersive</span></div>
+        <div class="cbody"><h3>Ethereal — Immersive Aurora</h3>
+          <p>Futuristic and weightless. A live WebGL aurora, glassmorphism and 3D-tilt cards — "step into paradise", an Awwwards-tier experience.</p>
+          <span class="cta">View site <span class="arrow">→</span></span></div>
+      </a>
+      <a class="card" href="./guide/">
+        <div class="swatch" style="background:linear-gradient(130deg,#141418,#26221a)"><span class="num">06</span><span class="w" style="font-family:var(--serif);color:var(--gold2);font-size:30px">Guide</span><span class="style">Process</span></div>
+        <div class="cbody"><h3>The Guide</h3>
+          <p>How the brand was researched, what was extracted, the thinking behind each direction, the techniques used, and how to run everything locally.</p>
+          <span class="cta">Read the guide <span class="arrow">→</span></span></div>
+      </a>
+    </section>
+
+    <div class="sec-label">Reference</div>
+    <div class="duo">
+      <a class="flat" href="./guide/">
+        <h3>/guide</h3>
+        <p>Full documentation of the research, creative directions, tools & techniques, and a repeatable process for any client.</p>
+        <span class="cta">Open <span class="arrow">→</span></span>
+      </a>
+      <a class="flat" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener">
+        <h3>@jannatbarbers</h3>
+        <p>The client's real Instagram — the single source of truth for this project and the live booking channel.</p>
+        <span class="cta">Visit Instagram <span class="arrow">→</span></span>
+      </a>
+    </div>
+
+    <footer>
+      <span>Jannat Barbers — concept showcase. Not affiliated; a design proposal.</span>
+      <span>5 directions · built locally · <a href="./guide/">guide</a></span>
+    </footer>
+  </main>
+
+  <script type="module">
+    // Staggered reveal on scroll
+    const els = [...document.querySelectorAll('.card,.flat')];
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(e => e.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en, i) => {
+          if (en.isIntersecting) {
+            const el = en.target;
+            const idx = els.indexOf(el);
+            el.style.transitionDelay = (Math.max(0, idx % 3) * 80) + 'ms';
+            el.classList.add('in');
+            io.unobserve(el);
+          }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(e => io.observe(e));
+    }
+  </script>
+</body>
+</html>

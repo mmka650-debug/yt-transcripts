@@ -1,0 +1,32 @@
+{
+  "name": "Jannat Barbers",
+  "industry": "Barbershop / men's grooming",
+  "nameMeaning": "Jannat = paradise / heaven (Arabic, Urdu, Persian)",
+  "essence": "A grooming sanctuary — calm, care and craft.",
+  "channels": {
+    "instagram": "https://www.instagram.com/jannatbarbers/",
+    "instagramHandle": "@jannatbarbers"
+  },
+  "placeholders": {
+    "phone": "+44 0000 000 000",
+    "email": "hello@jannatbarbers.example",
+    "address": "Your studio address, City, Postcode",
+    "hours": {
+      "Mon": "Closed",
+      "Tue–Fri": "9:00 – 19:00",
+      "Sat": "8:30 – 18:00",
+      "Sun": "10:00 – 16:00"
+    },
+    "note": "All contact details, hours and prices are indicative placeholders to be replaced with the real business information."
+  },
+  "services": [
+    { "name": "Signature Cut", "desc": "Consultation, precision cut and finish tailored to you.", "price": "from —" },
+    { "name": "Skin Fade", "desc": "Seamless taper from skin to length, blended by hand.", "price": "from —" },
+    { "name": "Beard Trim & Line-up", "desc": "Shape, sculpt and detail with sharp, clean lines.", "price": "from —" },
+    { "name": "Hot-Towel Shave", "desc": "Traditional straight-razor shave with hot towels.", "price": "from —" },
+    { "name": "Cut & Beard Combo", "desc": "The full reset — hair and beard in one sitting.", "price": "from —" },
+    { "name": "Kids' Cut", "desc": "Patient, friendly cuts for younger clients.", "price": "from —" },
+    { "name": "Wash • Cut • Style", "desc": "Cleanse, cut and a styled, camera-ready finish.", "price": "from —" },
+    { "name": "Grey Blending", "desc": "Subtle, natural-looking colour to soften the grey.", "price": "from —" }
+  ]
+}

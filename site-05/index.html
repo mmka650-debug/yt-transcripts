@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jannat Barbers — Grooming, reimagined.</title>
+  <meta name="description" content="Jannat Barbers — an immersive grooming sanctuary. Precision cuts, skin fades, beard sculpting and hot-towel shaves. Step into paradise." />
+  <meta name="color-scheme" content="dark" />
+
+  <!-- Inline SVG data-URI favicon: a luminous 'J' orb -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='70%25'%3E%3Cstop offset='0' stop-color='%23a98bff'/%3E%3Cstop offset='0.5' stop-color='%235be0d0'/%3E%3Cstop offset='1' stop-color='%230a0713'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='23' font-family='Segoe UI,Arial,sans-serif' font-size='19' font-weight='700' text-anchor='middle' fill='%23fbfaff'%3EJ%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===== Living background: WebGL shader -> Canvas 2D -> CSS gradient ===== -->
+  <div class="bg" aria-hidden="true">
+    <canvas id="aurora" class="bg__canvas"></canvas>
+    <div class="bg__grain"></div>
+    <div class="bg__scrim"></div>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="site-header" id="top">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="#top" aria-label="Jannat Barbers home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">Jannat</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn--glass magnetic" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">
+        <span>Book</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__inner">
+        <p class="eyebrow reveal">// Men's grooming sanctuary</p>
+        <h1 class="hero__title reveal" id="hero-title" data-parallax="0.18">
+          <span class="hero__word">JANNAT</span>
+        </h1>
+        <p class="hero__tag reveal" data-parallax="0.10">Grooming, reimagined. Step into paradise.</p>
+        <div class="hero__cta reveal">
+          <a class="btn btn--primary magnetic" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">
+            <span>Book now</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost magnetic" href="#services"><span>Explore services</span></a>
+        </div>
+        <p class="hero__note eyebrow reveal">@jannatbarbers — booking via Instagram</p>
+      </div>
+
+      <a class="scroll-cue" href="#positioning" aria-label="Scroll to explore">
+        <span class="scroll-cue__dot"></span>
+        <span class="scroll-cue__label eyebrow">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ===== Forward positioning ===== -->
+    <section class="positioning" id="positioning" aria-labelledby="pos-title">
+      <div class="wrap">
+        <p class="eyebrow reveal">// 00 — The idea</p>
+        <h2 class="positioning__title reveal" id="pos-title">
+          A grooming ritual, elevated to an atmosphere. Precision craft, weightless calm — a place to arrive, reset and step out sharper than you came in.
+        </h2>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow reveal">// 01 — Services</p>
+          <h2 class="section__title reveal" id="services-title">The menu</h2>
+          <p class="section__lead reveal">Considered, unhurried grooming. Prices are indicative placeholders — confirm final pricing when you book.</p>
+        </header>
+
+        <ul class="grid services__grid" role="list">
+          <!-- Cards injected are static below; JS adds tilt/glow -->
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">01</p>
+              <h3 class="card__title">Signature Cut</h3>
+              <p class="card__desc">A tailored cut shaped to your hair and features, finished with detail.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">02</p>
+              <h3 class="card__title">Skin Fade</h3>
+              <p class="card__desc">A seamless fade blended down to the skin, crisp and clean.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">03</p>
+              <h3 class="card__title">Beard Trim &amp; Line-up</h3>
+              <p class="card__desc">Shape, trim and a defined line-up for a sharp, deliberate finish.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">04</p>
+              <h3 class="card__title">Hot-Towel Shave</h3>
+              <p class="card__desc">A traditional close shave with warm towels and a smooth finish.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">05</p>
+              <h3 class="card__title">Cut &amp; Beard Combo</h3>
+              <p class="card__desc">Full cut paired with beard shaping — the complete refresh.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">06</p>
+              <h3 class="card__title">Kids' Cut</h3>
+              <p class="card__desc">A patient, friendly cut for younger clients.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">07</p>
+              <h3 class="card__title">Wash • Cut • Style</h3>
+              <p class="card__desc">Cleanse, precision cut and a styled finish, start to finish.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+          <li class="card tilt reveal" role="listitem">
+            <div class="card__glow" aria-hidden="true"></div>
+            <div class="card__body">
+              <p class="card__idx eyebrow">08</p>
+              <h3 class="card__title">Grey Blending</h3>
+              <p class="card__desc">Subtle blending to soften greys while keeping it natural.</p>
+              <p class="card__price">from <span>—</span></p>
+            </div>
+          </li>
+        </ul>
+        <p class="fineprint reveal">Indicative — confirm final pricing.</p>
+      </div>
+    </section>
+
+    <!-- ===== The experience / process ===== -->
+    <section class="section experience" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow reveal">// 02 — The experience</p>
+          <h2 class="section__title reveal" id="exp-title">Four steps into paradise</h2>
+        </header>
+
+        <ol class="grid steps" role="list">
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3 class="step__title">Arrive</h3>
+            <p class="step__desc">Settle in. Low light, calm sound, a moment that is entirely yours.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3 class="step__title">Consult</h3>
+            <p class="step__desc">We talk shape, growth and lifestyle before a single clipper moves.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3 class="step__title">Craft</h3>
+            <p class="step__desc">Precision work, unhurried — cut, fade, beard and detail.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">04</span>
+            <h3 class="step__title">Finish</h3>
+            <p class="step__desc">Styled, cleaned up and sent out sharper than you arrived.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== Why Jannat ===== -->
+    <section class="section pillars" aria-labelledby="why-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow reveal">// 03 — Why Jannat</p>
+          <h2 class="section__title reveal" id="why-title">Built around you</h2>
+        </header>
+
+        <div class="grid pillars__grid">
+          <article class="pillar reveal">
+            <div class="pillar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.8-.5L12 3Z"/></svg>
+            </div>
+            <h3 class="pillar__title">Precision craft</h3>
+            <p class="pillar__desc">Every cut is considered — clean lines, clean fades, no shortcuts.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg>
+            </div>
+            <h3 class="pillar__title">Calm atmosphere</h3>
+            <p class="pillar__desc">A weightless, unhurried space designed to help you switch off.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>
+            </div>
+            <h3 class="pillar__title">Modern &amp; classic</h3>
+            <p class="pillar__desc">From sharp skin fades to the traditional hot-towel shave.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M4 20v-1a6 6 0 0 1 12 0v1M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 13a3 3 0 0 0 0-6M20 20v-1a5 5 0 0 0-3-4.6"/></svg>
+            </div>
+            <h3 class="pillar__title">All welcome</h3>
+            <p class="pillar__desc">Signature cuts, kids' cuts and grey blending — grooming for everyone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Immersive gallery (generative, decorative) ===== -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow reveal">// 04 — Atmosphere</p>
+          <h2 class="section__title reveal" id="gallery-title">An ethereal gallery</h2>
+          <p class="section__lead reveal">Generative, code-drawn compositions that set the mood. Decorative artwork — not photographs of the studio.</p>
+        </header>
+
+        <div class="grid gallery__grid" id="galleryGrid" aria-hidden="true">
+          <!-- Canvas panels injected by main.js; decorative -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Reviews — labelled placeholder templates ===== -->
+    <section class="section reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow reveal">// 05 — Social proof</p>
+          <h2 class="section__title reveal" id="reviews-title">What clients will say</h2>
+          <p class="section__lead reveal">Placeholder template cards. Real client reviews will be added here — nothing below is a genuine quote.</p>
+        </header>
+
+        <div class="grid reviews__grid" role="list">
+          <figure class="review reveal" role="listitem">
+            <p class="review__badge eyebrow">Placeholder review</p>
+            <blockquote class="review__quote">Sample review text will appear here once real client feedback is collected.</blockquote>
+            <figcaption class="review__by">Client name — placeholder</figcaption>
+          </figure>
+          <figure class="review reveal" role="listitem">
+            <p class="review__badge eyebrow">Placeholder review</p>
+            <blockquote class="review__quote">Sample review text will appear here once real client feedback is collected.</blockquote>
+            <figcaption class="review__by">Client name — placeholder</figcaption>
+          </figure>
+          <figure class="review reveal" role="listitem">
+            <p class="review__badge eyebrow">Placeholder review</p>
+            <blockquote class="review__quote">Sample review text will appear here once real client feedback is collected.</blockquote>
+            <figcaption class="review__by">Client name — placeholder</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq" aria-labelledby="faq-title">
+      <div class="wrap wrap--narrow">
+        <header class="section__head">
+          <p class="eyebrow reveal">// 06 — FAQ</p>
+          <h2 class="section__title reveal" id="faq-title">Good to know</h2>
+        </header>
+
+        <div class="faq__list">
+          <details class="faq__item reveal">
+            <summary>How do I book an appointment?</summary>
+            <div class="faq__answer"><p>Booking is handled through our Instagram, <a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">@jannatbarbers</a>. Send a message and we'll arrange a time.</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>What are your prices?</summary>
+            <div class="faq__answer"><p>Prices on this page are indicative placeholders shown as "from —". Final pricing is confirmed when you book.</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Do you cut children's hair?</summary>
+            <div class="faq__answer"><p>Yes — a patient, friendly kids' cut is on the menu.</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Do you offer traditional shaves?</summary>
+            <div class="faq__answer"><p>We offer a classic hot-towel shave alongside modern cuts and fades.</p></div>
+          </details>
+          <details class="faq__item reveal">
+            <summary>Where are you located?</summary>
+            <div class="faq__answer"><p>The address shown on this site is a placeholder to be replaced with the real studio location. Reach out on Instagram for details.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Glowing CTA band ===== -->
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="wrap cta-band__inner">
+        <p class="eyebrow reveal">// Ready when you are</p>
+        <h2 class="cta-band__title reveal" id="cta-title">Step into paradise.</h2>
+        <p class="cta-band__lead reveal">Book your chair through Instagram and arrive as you are.</p>
+        <a class="btn btn--primary btn--lg magnetic reveal" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">
+          <span>Book now on Instagram</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow reveal">// 07 — Contact</p>
+          <h2 class="section__title reveal" id="contact-title">Find us</h2>
+        </header>
+
+        <div class="contact__grid">
+          <div class="glass contact__card reveal">
+            <dl class="contact__list">
+              <div class="contact__row">
+                <dt class="eyebrow">Instagram</dt>
+                <dd><a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">@jannatbarbers</a></dd>
+              </div>
+              <div class="contact__row">
+                <dt class="eyebrow">Phone</dt>
+                <dd>+44 0000 000 000 <span class="tag">placeholder</span></dd>
+              </div>
+              <div class="contact__row">
+                <dt class="eyebrow">Email</dt>
+                <dd>hello@jannatbarbers.example <span class="tag">placeholder</span></dd>
+              </div>
+              <div class="contact__row">
+                <dt class="eyebrow">Address</dt>
+                <dd>Your studio address, City, Postcode <span class="tag">placeholder</span></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="glass contact__card reveal">
+            <h3 class="contact__subtitle eyebrow">Sample hours</h3>
+            <ul class="hours" role="list">
+              <li><span>Mon</span><span>Closed</span></li>
+              <li><span>Tue</span><span>9:00 – 19:00</span></li>
+              <li><span>Wed</span><span>9:00 – 19:00</span></li>
+              <li><span>Thu</span><span>9:00 – 19:00</span></li>
+              <li><span>Fri</span><span>9:00 – 19:00</span></li>
+              <li><span>Sat</span><span>8:30 – 18:00</span></li>
+              <li><span>Sun</span><span>10:00 – 16:00</span></li>
+            </ul>
+            <a class="btn btn--glass magnetic" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">
+              <span>Message to book</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="footnote reveal">Contact details, hours and prices shown are placeholders to be replaced with the real business information.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <div>
+          <p class="site-footer__name">Jannat Barbers</p>
+          <p class="site-footer__tag eyebrow">Grooming, reimagined.</p>
+        </div>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+      <p class="site-footer__legal">© <span id="year">2026</span> Jannat Barbers. Placeholder site — details to be finalised.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

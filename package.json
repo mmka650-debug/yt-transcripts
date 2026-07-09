@@ -1,0 +1,15 @@
+{
+  "name": "jannat-barbers-five-directions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Five fundamentally different website design directions for Jannat Barbers.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 3000"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  }
+}

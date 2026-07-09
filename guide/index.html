@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guide — Jannat Barbers Design Directions</title>
+  <meta name="description" content="How the five Jannat Barbers website directions were researched, designed and built — and how to repeat the process." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23c9a24b' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#0b0b0d;--panel:#141418;--ink:#f4efe7;--muted:#a7a29a;
+      --line:rgba(244,239,231,.12);--gold:#c9a24b;--gold2:#efd9a1;
+      --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+      --mono:ui-monospace,"SF Mono",Menlo,"Courier New",monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;
+      -webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:var(--gold2);text-decoration:none;border-bottom:1px solid transparent;transition:.25s}
+    a:hover{border-color:var(--gold2)}
+    ::selection{background:var(--gold);color:#000}
+    .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:radial-gradient(60vw 60vw at 82% -10%,rgba(201,162,75,.14),transparent 60%)}
+    .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+    header{display:flex;align-items:center;justify-content:space-between;padding:26px 0;
+      position:sticky;top:0;background:rgba(11,11,13,.72);backdrop-filter:blur(10px);z-index:5;
+      border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);color:var(--ink);border:0}
+    .brand .mark{width:34px;height:34px;border:1px solid var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--gold);font-size:19px}
+    .brand b{font-weight:600}
+    .back{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border:0}
+    .back:hover{color:var(--gold2)}
+    .hero{padding:64px 0 34px;border-bottom:1px solid var(--line);margin-bottom:20px}
+    .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:20px}
+    h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.01em}
+    .hero p{color:var(--muted);margin-top:18px;font-size:17px;max-width:640px}
+    .toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 10px}
+    .toc a{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);
+      border:1px solid var(--line);border-radius:100px;padding:7px 13px}
+    .toc a:hover{color:var(--ink);border-color:var(--gold)}
+    section.doc{padding:40px 0;border-bottom:1px solid var(--line)}
+    section.doc:last-of-type{border-bottom:0}
+    h2{font-family:var(--serif);font-weight:500;font-size:clamp(24px,4vw,34px);margin-bottom:8px;
+      display:flex;gap:14px;align-items:baseline;scroll-margin-top:90px}
+    h2 .n{font-family:var(--mono);font-size:14px;color:var(--gold);letter-spacing:.05em}
+    h3{font-size:16px;margin:22px 0 6px;color:var(--gold2);font-weight:600}
+    p{color:#d8d2c8;margin:12px 0}
+    p.muted{color:var(--muted);font-size:14.5px}
+    ul{margin:12px 0 12px 4px;list-style:none;display:flex;flex-direction:column;gap:8px}
+    li{position:relative;padding-left:22px;color:#d8d2c8}
+    li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:1px;background:var(--gold)}
+    strong{color:var(--ink);font-weight:600}
+    code{font-family:var(--mono);font-size:13px;background:#1d1d23;border:1px solid var(--line);
+      padding:2px 7px;border-radius:6px;color:var(--gold2)}
+    pre{background:#131318;border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+      overflow-x:auto;margin:16px 0}
+    pre code{background:none;border:0;padding:0;color:#d8d2c8;line-height:1.7;font-size:13px}
+    table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+    th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+    .dcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--panel)}
+    .dcard .tag{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em}
+    .dcard h4{font-family:var(--serif);font-weight:500;font-size:20px;margin:6px 0 6px}
+    .dcard p{font-size:13.5px;color:var(--muted);margin:0}
+    .callout{border-left:2px solid var(--gold);background:rgba(201,162,75,.06);
+      padding:16px 20px;border-radius:0 12px 12px 0;margin:18px 0}
+    .callout p{margin:6px 0;color:#e7e1d7;font-size:14.5px}
+    footer{padding:40px 0 70px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    @media(max-width:640px){.cards{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../"><span class="mark" aria-hidden="true">J</span><b>Jannat Barbers</b></a>
+      <a class="back" href="../">← All directions</a>
+    </header>
+
+    <div class="hero">
+      <span class="eyebrow">// Project guide</span>
+      <h1>How these five directions were made.</h1>
+      <p>Everything behind the project — the research, what could and couldn't be extracted, the thinking behind each of the five websites, the techniques used, and how to run it locally or repeat it for another client.</p>
+      <nav class="toc" aria-label="Contents">
+        <a href="#research">01 Research</a>
+        <a href="#extracted">02 Extracted</a>
+        <a href="#assets">03 Assets</a>
+        <a href="#directions">04 Directions</a>
+        <a href="#differ">05 How they differ</a>
+        <a href="#tools">06 Tools</a>
+        <a href="#techniques">07 Techniques</a>
+        <a href="#repeat">08 Repeat it</a>
+        <a href="#run">09 Run locally</a>
+        <a href="#limits">10 Limitations</a>
+      </nav>
+    </div>
+
+    <section class="doc" id="research">
+      <h2><span class="n">01</span> How the client was researched</h2>
+      <p>The brief supplied two sources of truth: a Google Business deep-link and the shop's Instagram, <a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener">@jannatbarbers</a>. The plan was to crawl both, catalogue every fact and asset, and treat the client site as the single source of truth.</p>
+      <div class="callout">
+        <p><strong>Honest disclosure.</strong> In this build environment, outbound requests to <code>instagram.com</code> and <code>google.com</code> were blocked by the network's egress policy (HTTP&nbsp;403), which must not be circumvented. Public web search did not return a detailed, verifiable listing for this specific shop.</p>
+        <p>Rather than invent details — the brief explicitly forbids fabricating reviews, pricing, locations, team members or claims — every site was built from <strong>verified facts only</strong>, with clearly-labelled placeholders for everything unknown.</p>
+      </div>
+      <p class="muted">The Google deep-link's <code>svid</code> parameter decodes to the place feature ID <code>/g/11yzxtcmzm</code>, confirming a real Google Maps listing exists for the business even though its contents could not be read here.</p>
+    </section>
+
+    <section class="doc" id="extracted">
+      <h2><span class="n">02</span> What information was extracted</h2>
+      <h3>Verified — used across all five sites</h3>
+      <table>
+        <tr><th>Field</th><th>Value</th><th>Confidence</th></tr>
+        <tr><td>Business name</td><td>Jannat Barbers</td><td>High</td></tr>
+        <tr><td>Industry</td><td>Barbershop / men's grooming</td><td>High</td></tr>
+        <tr><td>Primary channel</td><td><a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener">@jannatbarbers</a> (real, linked everywhere)</td><td>High</td></tr>
+        <tr><td>Name meaning</td><td><em>Jannat</em> = "paradise / heaven" (Arabic · Urdu · Persian) — used as brand essence, not a claim</td><td>High</td></tr>
+      </table>
+      <h3>Left as clearly-labelled placeholders (never fabricated)</h3>
+      <ul>
+        <li>Street address & map location</li>
+        <li>Phone number and email</li>
+        <li>Opening hours (a conventional <em>sample</em> schedule is shown, marked as such)</li>
+        <li>Service <strong>prices</strong> (service <em>names</em> are industry-standard; prices display as "from —")</li>
+        <li>Customer testimonials / Google & Instagram reviews (empty template cards inviting real reviews)</li>
+        <li>Team names & headshots, founding year, any statistics or awards</li>
+      </ul>
+      <p class="muted">The service menu used as an editable template: Signature Cut · Skin Fade · Beard Trim &amp; Line-up · Hot-Towel Shave · Cut &amp; Beard Combo · Kids' Cut · Wash • Cut • Style · Grey Blending. These are standard men's-grooming services, presented for the owner to confirm or trim.</p>
+    </section>
+
+    <section class="doc" id="assets">
+      <h2><span class="n">03</span> What assets were collected</h2>
+      <p>Because the Instagram grid could not be reached, <strong>no client-owned photography was downloaded</strong>. To avoid broken images and — importantly — to avoid misrepresenting the real premises with stock or generated "shop" photos, every visual is <strong>generated in code</strong>:</p>
+      <ul>
+        <li>Bespoke <strong>SVG wordmarks, monograms and line-art</strong> (scissors, razor, comb, barber-pole) per direction</li>
+        <li><strong>CSS gradients, patterns, grain and textures</strong> for atmosphere</li>
+        <li><strong>Canvas / WebGL</strong> generative backgrounds (site 05's aurora shader)</li>
+      </ul>
+      <p class="muted">The upshot: each site is fully self-contained, loads offline, has zero external image dependencies and zero broken links. When the owner is ready, real Instagram photography can drop straight into the gallery and hero slots.</p>
+    </section>
+
+    <section class="doc" id="directions">
+      <h2><span class="n">04</span> The five creative directions</h2>
+      <p>One brand essence — <em>paradise / sanctuary</em> — read through five different lenses. Each is a distinct world, not a re-skin.</p>
+      <div class="cards">
+        <div class="dcard"><span class="tag">01 — Luxe Noir</span><h4>Paradise</h4><p>Dark, cinematic, exclusive. Gold-on-black, refined serif, film-grain and slow, expensive scroll motion. A members'-lounge grooming house.</p></div>
+        <div class="dcard"><span class="tag">02 — Heritage</span><h4>Traditional Barber</h4><p>Warm cream paper, oxblood &amp; navy, engraved line-art, a menu-card price list and a rotating barber-pole. Timeless craft.</p></div>
+        <div class="dcard"><span class="tag">03 — Neo-Brutalist</span><h4>Street Fresh</h4><p>Off-white + one electric accent, oversized kinetic type, hard offset shadows, a running marquee and springy interactions.</p></div>
+        <div class="dcard"><span class="tag">04 — Minimal</span><h4>Considered</h4><p>Bone whites, warm neutrals, hairline rules and light-weight type. Scandinavian editorial restraint — calm as luxury.</p></div>
+        <div class="dcard"><span class="tag">05 — Immersive</span><h4>Ethereal Aurora</h4><p>A live WebGL aurora, glassmorphism, 3D-tilt cards and weightless motion. "Step into paradise" — an Awwwards-tier experience.</p></div>
+      </div>
+    </section>
+
+    <section class="doc" id="differ">
+      <h2><span class="n">05</span> How each website differs</h2>
+      <table>
+        <tr><th>Axis</th><th>01 Luxe</th><th>02 Heritage</th><th>03 Brutalist</th><th>04 Minimal</th><th>05 Immersive</th></tr>
+        <tr><td>Mood</td><td>Exclusive</td><td>Timeless</td><td>Loud</td><td>Calm</td><td>Futuristic</td></tr>
+        <tr><td>Palette</td><td>Black + gold</td><td>Cream / oxblood / navy</td><td>Mono + electric</td><td>Bone / clay</td><td>Indigo aurora</td></tr>
+        <tr><td>Type</td><td>Refined serif</td><td>Slab / engraved</td><td>Heavy grotesque</td><td>Light sans</td><td>Sans + mono</td></tr>
+        <tr><td>Layout</td><td>Cinematic</td><td>Symmetric editorial</td><td>Broken grid</td><td>Index grid</td><td>Floating glass</td></tr>
+        <tr><td>Motion</td><td>Slow parallax</td><td>Subtle, pole spin</td><td>Kinetic / marquee</td><td>Quiet reveals</td><td>Shader + tilt</td></tr>
+        <tr><td>Hero engine</td><td>Grain + glow</td><td>Crest emblem</td><td>Marquee + sticker</td><td>Whitespace</td><td>WebGL aurora</td></tr>
+      </table>
+    </section>
+
+    <section class="doc" id="tools">
+      <h2><span class="n">06</span> Tools, frameworks &amp; workflow</h2>
+      <ul>
+        <li><strong>Vite</strong> — the only dependency: dev server, multi-page routing, and the production build/preview.</li>
+        <li><strong>Vanilla HTML5, modern CSS, and ES-module JavaScript</strong> — no UI framework, no runtime libraries.</li>
+        <li><strong>Raw WebGL &amp; Canvas 2D</strong> — for site 05's animated background, with a graceful fallback ladder.</li>
+        <li><strong>System font stacks only</strong> — no web-font downloads, so every site is fast and renders identically offline.</li>
+        <li><strong>Workflow</strong> — one research pass, then five directions built in parallel to a shared fact sheet and a shared set of no-fabrication / accessibility rules, followed by iteration passes.</li>
+      </ul>
+    </section>
+
+    <section class="doc" id="techniques">
+      <h2><span class="n">07</span> Design &amp; code techniques used</h2>
+      <ul>
+        <li><strong>Scroll-driven reveals</strong> via <code>IntersectionObserver</code> with staggered timing</li>
+        <li><strong>Parallax &amp; mouse-reactive depth</strong> on layered hero elements</li>
+        <li><strong>Kinetic typography &amp; marquees</strong> (site 03) and <strong>image/type masking</strong> reveals</li>
+        <li><strong>Glassmorphism &amp; 3D tilt</strong> driven by pointer transforms (site 05)</li>
+        <li><strong>Generative backgrounds</strong> — a fragment-shader aurora with Canvas-2D then CSS fallbacks</li>
+        <li><strong>SVG line-art, grain, animated gradients</strong> and hard-shadow / hairline systems</li>
+        <li><strong>Accessibility</strong> throughout: semantic landmarks, <code>:focus-visible</code>, AA contrast, <code>prefers-reduced-motion</code>, and pause-when-hidden animation</li>
+      </ul>
+    </section>
+
+    <section class="doc" id="repeat">
+      <h2><span class="n">08</span> How to repeat this for another client</h2>
+      <ul>
+        <li><strong>Ingest</strong> the client's site/socials. Catalogue name, positioning, services, pricing, contact, hours, reviews, and every asset. Treat that source as the single source of truth.</li>
+        <li><strong>Fact-sheet.</strong> Record only what's verifiable; mark everything missing as a placeholder. Never invent reviews, pricing, awards or claims.</li>
+        <li><strong>Find the essence.</strong> One sentence the brand is really about (here: <em>paradise / sanctuary</em>).</li>
+        <li><strong>Pick five lenses</strong> that are genuinely different worlds — vary mood, palette, type, layout, motion and conversion, not just colours.</li>
+        <li><strong>Build in parallel</strong> to one shared fact sheet + shared rules (self-contained, accessible, responsive, no fabrication).</li>
+        <li><strong>Iterate three times:</strong> design quality → creative upgrade → technical &amp; conversion review. Only ship what could go public.</li>
+      </ul>
+    </section>
+
+    <section class="doc" id="run">
+      <h2><span class="n">09</span> How to run the project locally</h2>
+      <pre><code># from the project root
+npm install
+npm run dev        # dev server at http://localhost:3000
+
+# production build + local preview
+npm run build
+npm run preview    # serves the built /dist at http://localhost:3000</code></pre>
+      <p>Local routes:</p>
+      <ul>
+        <li><code>/</code> — index of all directions</li>
+        <li><code>/site-01/</code> … <code>/site-05/</code> — the five websites</li>
+        <li><code>/guide/</code> — this page</li>
+      </ul>
+      <p class="muted">Tip: the dev server prefers port 3000 but will pick the next free port if it's taken — check the terminal output for the exact URL. Include the trailing slash on site routes (e.g. <code>/site-01/</code>).</p>
+    </section>
+
+    <section class="doc" id="limits">
+      <h2><span class="n">10</span> Limitations &amp; assumptions</h2>
+      <ul>
+        <li><strong>Blocked sources.</strong> Instagram and Google were unreachable here, so real photos, exact menu, prices, address, hours, reviews and team could not be pulled.</li>
+        <li><strong>Placeholders, not fabrications.</strong> Contact details, hours and prices are conventional placeholders, clearly marked, for the owner to replace. No testimonials or claims were invented.</li>
+        <li><strong>Assumption.</strong> Standard barbershop services were used as an editable template menu — the owner should confirm their real offering.</li>
+        <li><strong>Next step.</strong> Drop in the real Instagram photography, confirmed menu &amp; pricing, and true contact details, and any of the five is launch-ready.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Jannat Barbers — project guide.</span>
+      <span><a href="../">← All directions</a> · <a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener">@jannatbarbers</a></span>
+    </footer>
+  </div>
+</body>
+</html>

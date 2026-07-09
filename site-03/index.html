@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jannat Barbers — Fresh Cuts, Heavenly Finish</title>
+  <meta name="description" content="Jannat Barbers — a grooming sanctuary. Fresh cuts, skin fades, beard line-ups and hot-towel shaves. Book on Instagram @jannatbarbers.">
+
+  <!-- Inline SVG favicon (no network request): lime sticker with a black J -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23c8f000'/%3E%3Crect x='6' y='6' width='88' height='88' rx='12' fill='none' stroke='black' stroke-width='6'/%3E%3Ctext x='50' y='74' font-family='Helvetica,Arial,sans-serif' font-size='72' font-weight='900' text-anchor='middle' fill='black'%3EJ%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Custom cursor dot (desktop only, JS-driven; harmless if unused) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER (sticky, with BOOK CTA -> Instagram) ============ -->
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Jannat Barbers home">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-name">JANNAT<span class="brand-sub">BARBERS</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a class="btn btn-book" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">
+        Book <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="mono-label">[ JANNAT / MEN'S GROOMING ]</p>
+
+        <h1 id="hero-title" class="hero-title">
+          <span class="line line-fill">JANNAT</span>
+          <span class="line line-outline">FRESH CUTS.</span>
+        </h1>
+
+        <div class="hero-bottom">
+          <p class="hero-lede">
+            A grooming sanctuary — calm, care, craft.
+            <strong>Fresh cuts, heavenly finish.</strong>
+          </p>
+
+          <a class="btn btn-hero" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer" data-magnetic>
+            BOOK NOW <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Rotating sticker badge -->
+        <div class="sticker" data-jitter aria-hidden="true">
+          <svg viewBox="0 0 200 200" class="sticker-svg">
+            <defs>
+              <path id="circlePath" d="M100,100 m-70,0 a70,70 0 1,1 140,0 a70,70 0 1,1 -140,0"></path>
+            </defs>
+            <text class="sticker-text">
+              <textPath href="#circlePath">FRESH CUTS • HEAVENLY FINISH • WALK IN FRESH • </textPath>
+            </text>
+            <g class="sticker-mid">
+              <path d="M100 66 l8 20 20 2 -15 14 5 21 -18-11 -18 11 5-21 -15-14 20-2 z" fill="black"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Running marquee strip -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>SIGNATURE CUT ✦ SKIN FADE ✦ BEARD LINE-UP ✦ HOT-TOWEL SHAVE ✦ KIDS' CUT ✦ GREY BLENDING ✦ WASH • CUT • STYLE ✦&nbsp;</span>
+          <span>SIGNATURE CUT ✦ SKIN FADE ✦ BEARD LINE-UP ✦ HOT-TOWEL SHAVE ✦ KIDS' CUT ✦ GREY BLENDING ✦ WASH • CUT • STYLE ✦&nbsp;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ POSITIONING ============ -->
+    <section class="positioning reveal" aria-labelledby="pos-title">
+      <div class="wrap grid-2">
+        <p class="mono-label">[ 00 / THE VIBE ]</p>
+        <h2 id="pos-title" class="big-statement">
+          WALK IN A REGULAR.<br>
+          WALK OUT A <mark>LEGEND.</mark>
+        </h2>
+        <p class="pos-copy">
+          "Jannat" means paradise. We treat the chair like a sanctuary and the cut like a
+          craft — sharp lines, clean fades, and finishes that make heads turn. No fuss, no
+          filler. Just fresh.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label">[ 01 / SERVICES ]</p>
+          <h2 id="services-title" class="section-title">THE MENU</h2>
+        </div>
+
+        <ul class="service-grid" role="list">
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">01</span>
+            <h3 class="card-title">SIGNATURE CUT</h3>
+            <p class="card-desc">Tailored scissor &amp; clipper cut, styled to finish.</p>
+            <span class="card-price">from —</span>
+          </li>
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">02</span>
+            <h3 class="card-title">SKIN FADE</h3>
+            <p class="card-desc">Seamless blend down to the skin. Razor sharp.</p>
+            <span class="card-price">from —</span>
+          </li>
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">03</span>
+            <h3 class="card-title">BEARD TRIM &amp; LINE-UP</h3>
+            <p class="card-desc">Shaped, edged and defined with crisp lines.</p>
+            <span class="card-price">from —</span>
+          </li>
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">04</span>
+            <h3 class="card-title">HOT-TOWEL SHAVE</h3>
+            <p class="card-desc">Traditional wet shave, hot towel, smooth finish.</p>
+            <span class="card-price">from —</span>
+          </li>
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">05</span>
+            <h3 class="card-title">CUT &amp; BEARD COMBO</h3>
+            <p class="card-desc">Full reset — cut plus beard, dialled together.</p>
+            <span class="card-price">from —</span>
+          </li>
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">06</span>
+            <h3 class="card-title">KIDS' CUT</h3>
+            <p class="card-desc">Fresh trims for the little legends.</p>
+            <span class="card-price">from —</span>
+          </li>
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">07</span>
+            <h3 class="card-title">WASH • CUT • STYLE</h3>
+            <p class="card-desc">Wash, cut and full style. The complete finish.</p>
+            <span class="card-price">from —</span>
+          </li>
+          <li class="card" tabindex="0" data-tilt>
+            <span class="card-num mono-label">08</span>
+            <h3 class="card-title">GREY BLENDING</h3>
+            <p class="card-desc">Subtle, natural blend to soften the grey.</p>
+            <span class="card-price">from —</span>
+          </li>
+        </ul>
+
+        <p class="fine-note">Indicative — confirm final pricing. Contact details, hours and prices shown are placeholders to be replaced with the real business information.</p>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="how reveal" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label">[ 02 / HOW IT WORKS ]</p>
+          <h2 id="how-title" class="section-title">THREE STEPS. DONE.</h2>
+        </div>
+
+        <ol class="steps" role="list">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3 class="step-title">SLIDE IN THE DMs</h3>
+            <p>Hit us on Instagram <span class="ig">@jannatbarbers</span> to lock a slot.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3 class="step-title">PICK YOUR CUT</h3>
+            <p>Tell us the look. Fade, beard, full reset — we've got it.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3 class="step-title">WALK OUT FRESH</h3>
+            <p>Sit back, relax, leave with a heavenly finish.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ WHY US ============ -->
+    <section class="why reveal" aria-labelledby="why-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label">[ 03 / WHY JANNAT ]</p>
+          <h2 id="why-title" class="section-title">BUILT DIFFERENT</h2>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <span class="pillar-icon" aria-hidden="true">✂︎</span>
+            <h3>CRAFT FIRST</h3>
+            <p>Every cut is treated like a signature. Precision over speed, always.</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar-icon" aria-hidden="true">◎</span>
+            <h3>THE SANCTUARY</h3>
+            <p>Calm chair, clean space, zero rush. A grooming reset, not a conveyor belt.</p>
+          </article>
+          <article class="pillar">
+            <span class="pillar-icon" aria-hidden="true">⚡</span>
+            <h3>STREET FRESH</h3>
+            <p>Modern styles that land. You leave looking screenshot-ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY (code-drawn abstract panels — NOT photos) ============ -->
+    <section id="gallery" class="gallery reveal" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label">[ 04 / GALLERY ]</p>
+          <h2 id="gallery-title" class="section-title">THE LOOK BOOK</h2>
+        </div>
+        <p class="gallery-note mono-label">— ABSTRACT PANELS DRAWN IN CODE. SWAP FOR REAL PHOTOS.</p>
+
+        <div class="gallery-grid">
+          <!-- Panel 1: big type -->
+          <div class="panel panel-type panel-lime">
+            <span class="panel-big">FADE</span>
+            <span class="panel-tag mono-label">/ 01</span>
+          </div>
+          <!-- Panel 2: canvas stripes -->
+          <div class="panel panel-canvas">
+            <canvas data-pattern="stripes" width="400" height="400" aria-hidden="true"></canvas>
+          </div>
+          <!-- Panel 3: SVG concentric -->
+          <div class="panel panel-svg panel-blue">
+            <svg viewBox="0 0 200 200" aria-hidden="true" class="panel-svg-art">
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#f5f4ef" stroke-width="6"/>
+              <circle cx="100" cy="100" r="58" fill="none" stroke="#c8f000" stroke-width="6"/>
+              <circle cx="100" cy="100" r="36" fill="none" stroke="#f5f4ef" stroke-width="6"/>
+              <circle cx="100" cy="100" r="14" fill="#c8f000"/>
+            </svg>
+          </div>
+          <!-- Panel 4: big type -->
+          <div class="panel panel-type">
+            <span class="panel-big">LINE<br>UP</span>
+            <span class="panel-tag mono-label">/ 02</span>
+          </div>
+          <!-- Panel 5: canvas grid -->
+          <div class="panel panel-canvas">
+            <canvas data-pattern="grid" width="400" height="400" aria-hidden="true"></canvas>
+          </div>
+          <!-- Panel 6: SVG scissors motif -->
+          <div class="panel panel-svg panel-lime">
+            <svg viewBox="0 0 200 200" aria-hidden="true" class="panel-svg-art">
+              <g stroke="black" stroke-width="7" fill="none" stroke-linecap="round">
+                <circle cx="60" cy="140" r="20"/>
+                <circle cx="120" cy="140" r="20"/>
+                <path d="M74 126 L170 50"/>
+                <path d="M106 126 L170 90"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS (template placeholders — clearly labelled) ============ -->
+    <section class="reviews reveal" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label">[ 05 / REVIEWS ]</p>
+          <h2 id="reviews-title" class="section-title">WORD ON THE STREET</h2>
+        </div>
+        <p class="gallery-note mono-label">— TEMPLATE CARDS. NO REAL REVIEWS YET.</p>
+
+        <div class="review-grid">
+          <blockquote class="review-card">
+            <span class="review-badge">PLACEHOLDER</span>
+            <p>Drop a real review here.</p>
+            <footer>— Customer name, once collected</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <span class="review-badge">PLACEHOLDER</span>
+            <p>Drop a real review here.</p>
+            <footer>— Customer name, once collected</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <span class="review-badge">PLACEHOLDER</span>
+            <p>Drop a real review here.</p>
+            <footer>— Customer name, once collected</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq reveal" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label">[ 06 / FAQ ]</p>
+          <h2 id="faq-title" class="section-title">GOOD TO KNOW</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>How do I book?</summary>
+            <p>Message us on Instagram <a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">@jannatbarbers</a> and we'll sort you a slot.</p>
+          </details>
+          <details>
+            <summary>Do you take walk-ins?</summary>
+            <p>Walk-ins are welcome when there's space, but a quick DM guarantees your spot.</p>
+          </details>
+          <details>
+            <summary>How much is a cut?</summary>
+            <p>Prices on this site are placeholders marked "from —". Confirm final pricing with us directly before your visit.</p>
+          </details>
+          <details>
+            <summary>Do you cut kids' hair?</summary>
+            <p>Absolutely — fresh trims for the little legends are on the menu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BIG CTA ============ -->
+    <section class="cta-block" aria-labelledby="cta-title">
+      <div class="wrap">
+        <h2 id="cta-title" class="cta-title">READY FOR<br>A FRESH ONE?</h2>
+        <a class="btn btn-cta" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer" data-magnetic>
+          BOOK ON INSTAGRAM <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="contact reveal" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono-label">[ 07 / CONTACT ]</p>
+          <h2 id="contact-title" class="section-title">FIND US</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p class="placeholder-flag mono-label">⚑ PLACEHOLDER DETAILS</p>
+            <dl class="contact-list">
+              <div><dt>Phone</dt><dd>+44 0000 000 000</dd></div>
+              <div><dt>Email</dt><dd>hello@jannatbarbers.example</dd></div>
+              <div><dt>Studio</dt><dd>Your studio address, City, Postcode</dd></div>
+              <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">@jannatbarbers</a></dd></div>
+            </dl>
+            <a class="btn btn-book btn-contact" href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">
+              Book on Instagram <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="hours-card">
+            <p class="placeholder-flag mono-label">⚑ SAMPLE HOURS</p>
+            <table class="hours">
+              <caption class="visually-hidden">Sample opening hours</caption>
+              <tbody>
+                <tr><th scope="row">Mon</th><td>Closed</td></tr>
+                <tr><th scope="row">Tue–Fri</th><td>9:00 – 19:00</td></tr>
+                <tr><th scope="row">Sat</th><td>8:30 – 18:00</td></tr>
+                <tr><th scope="row">Sun</th><td>10:00 – 16:00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="fine-note">Contact details, hours and prices shown are placeholders to be replaced with the real business information.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (with marquee) ============ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="marquee marquee-foot" aria-hidden="true">
+      <div class="marquee-track marquee-track-rev">
+        <span>JANNAT BARBERS ✦ FRESH CUTS, HEAVENLY FINISH ✦ BOOK @JANNATBARBERS ✦&nbsp;</span>
+        <span>JANNAT BARBERS ✦ FRESH CUTS, HEAVENLY FINISH ✦ BOOK @JANNATBARBERS ✦&nbsp;</span>
+      </div>
+    </div>
+
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-name">JANNAT<span class="brand-sub">BARBERS</span></span>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/jannatbarbers/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </nav>
+      <p class="footer-legal">
+        © <span id="year">2026</span> Jannat Barbers. Fresh cuts, heavenly finish.<br>
+        <span class="footer-fine">Contact details, hours and prices shown are placeholders to be replaced with the real business information.</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
